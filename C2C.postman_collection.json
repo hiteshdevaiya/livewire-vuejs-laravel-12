@@ -1,0 +1,2345 @@
+{
+	"info": {
+		"_postman_id": "4b217ce5-85a2-44ac-be2b-b533cbd3bfd3",
+		"name": "C2C",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "41319472"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "init",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "en",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}init/1.0.0/android",
+							"host": [
+								"{{base_url}}{{user_path}}init"
+							],
+							"path": [
+								"1.0.0",
+								"android"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Send Mobile Otp - Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"let response = pm.response.json(),\r",
+									"otp = response.data.otp;\r",
+									"pm.environment.set(\"OTP\", otp);\r",
+									"pm.globals.set(\"OTP\", otp);\r",
+									"pm.collectionVariables.set(\"OTP\", otp);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "en",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "phone",
+									"value": "123456789",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}send/mobile/otp/login",
+							"host": [
+								"{{base_url}}{{user_path}}send"
+							],
+							"path": [
+								"mobile",
+								"otp",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Verify Mobile Otp - Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"let response = pm.response.json(),\r",
+									"token = response.data.access_token;\r",
+									"pm.collectionVariables.set(\"TOKEN\", token);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "en",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "device_type",
+									"value": "android",
+									"type": "text"
+								},
+								{
+									"key": "device_token",
+									"value": "1234564",
+									"type": "text"
+								},
+								{
+									"key": "phone",
+									"value": "123456789",
+									"type": "text"
+								},
+								{
+									"key": "otp",
+									"value": "8633",
+									"type": "text"
+								},
+								{
+									"key": "otp_id",
+									"value": "786",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}verify/mobile/otp/login",
+							"host": [
+								"{{base_url}}{{user_path}}verify"
+							],
+							"path": [
+								"mobile",
+								"otp",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "user profile",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "en",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}me",
+							"host": [
+								"{{base_url}}{{user_path}}me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update profile",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "John Doe",
+									"type": "text"
+								},
+								{
+									"key": "phone",
+									"value": "1122334499",
+									"type": "text"
+								},
+								{
+									"key": "profile_picture",
+									"type": "file",
+									"src": [],
+									"disabled": true
+								},
+								{
+									"key": "remove_profile_picture",
+									"value": "1",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}update",
+							"host": [
+								"{{base_url}}{{user_path}}update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Send Mobile Otp - Profile",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "en",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "phone",
+									"value": "97239884251",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}send/mobile/otp/profile",
+							"host": [
+								"{{base_url}}{{user_path}}send"
+							],
+							"path": [
+								"mobile",
+								"otp",
+								"profile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Verify Mobile Otp - Profile",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"let response = pm.response.json(),\r",
+									"token = response.data.access_token;\r",
+									"pm.collectionVariables.set(\"TOKEN\", token);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "en",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "phone",
+									"value": "97239884251",
+									"type": "text"
+								},
+								{
+									"key": "otp",
+									"value": "3436",
+									"type": "text"
+								},
+								{
+									"key": "otp_id",
+									"value": "1234",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}verify/mobile/otp/profile",
+							"host": [
+								"{{base_url}}{{user_path}}verify"
+							],
+							"path": [
+								"mobile",
+								"otp",
+								"profile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "logout",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}{{user_path}}logout",
+							"host": [
+								"{{base_url}}{{user_path}}logout"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Change Language",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}{{user_path}}logout",
+							"host": [
+								"{{base_url}}{{user_path}}logout"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Account",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}{{user_path}}delete/account?reason=delete",
+							"host": [
+								"{{base_url}}{{user_path}}delete"
+							],
+							"path": [
+								"account"
+							],
+							"query": [
+								{
+									"key": "reason",
+									"value": "delete"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Notification",
+			"item": [
+				{
+					"name": "notifications",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "ar",
+								"type": "text",
+								"disabled": true
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}{{user_path}}notifications?page=2",
+							"host": [
+								"{{base_url}}{{user_path}}notifications"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "notification read single",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}{{user_path}}notifications/read?id=575a0618-0fc5-4e3b-ae3b-fff41529e446",
+							"host": [
+								"{{base_url}}{{user_path}}notifications"
+							],
+							"path": [
+								"read"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "575a0618-0fc5-4e3b-ae3b-fff41529e446"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "notification read all",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}{{user_path}}notifications/read-all",
+							"host": [
+								"{{base_url}}{{user_path}}notifications"
+							],
+							"path": [
+								"read-all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "notifications clear all",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}{{user_path}}notifications/clear-all",
+							"host": [
+								"{{base_url}}{{user_path}}notifications"
+							],
+							"path": [
+								"clear-all"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "notifications clear single",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}{{user_path}}notifications/clear?id=575a0618-0fc5-4e3b-ae3b-fff41529e446",
+							"host": [
+								"{{base_url}}{{user_path}}notifications"
+							],
+							"path": [
+								"clear"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "575a0618-0fc5-4e3b-ae3b-fff41529e446"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Home",
+			"item": [
+				{
+					"name": "Get Home",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "ar",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}{{user_path}}home",
+							"host": [
+								"{{base_url}}{{user_path}}home"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Address",
+			"item": [
+				{
+					"name": "Get Address",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}{{user_path}}address",
+							"host": [
+								"{{base_url}}{{user_path}}address"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Address",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "type",
+									"value": " other",
+									"description": "home | office | other",
+									"type": "text"
+								},
+								{
+									"key": "address_name",
+									"value": " Tgggv",
+									"type": "text"
+								},
+								{
+									"key": "postal_code",
+									"value": " 380060,",
+									"type": "text"
+								},
+								{
+									"key": "address",
+									"value": " 823, Science City Rd, Panchamrut Bunglows II, Sola, Ahmedabad, Gujarat 380060, India,",
+									"type": "text"
+								},
+								{
+									"key": "state",
+									"value": " Gujarat,",
+									"type": "text"
+								},
+								{
+									"key": "city",
+									"value": " Ahmedabad,",
+									"type": "text"
+								},
+								{
+									"key": "country",
+									"value": " India,",
+									"type": "text"
+								},
+								{
+									"key": "latitude",
+									"value": " 23.0711013",
+									"type": "text"
+								},
+								{
+									"key": "longitude",
+									"value": " 72.5176761",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}address/create",
+							"host": [
+								"{{base_url}}{{user_path}}address"
+							],
+							"path": [
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Address",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr",
+								"type": "text",
+								"disabled": true
+							},
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "address_id",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "type",
+									"value": "home",
+									"type": "text"
+								},
+								{
+									"key": "postal_code",
+									"value": "380007",
+									"type": "text"
+								},
+								{
+									"key": "address",
+									"value": "Ahmedabad India",
+									"type": "text"
+								},
+								{
+									"key": "state",
+									"value": "hijd",
+									"type": "text"
+								},
+								{
+									"key": "city",
+									"value": "Ahmedabad",
+									"type": "text"
+								},
+								{
+									"key": "country",
+									"value": "India",
+									"type": "text"
+								},
+								{
+									"key": "latitude",
+									"value": "67.88",
+									"type": "text"
+								},
+								{
+									"key": "longitude",
+									"value": "35.77",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}address/update",
+							"host": [
+								"{{base_url}}{{user_path}}address"
+							],
+							"path": [
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Set Default Address",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr",
+								"type": "text",
+								"disabled": true
+							},
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}address/default/1",
+							"host": [
+								"{{base_url}}{{user_path}}address"
+							],
+							"path": [
+								"default",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Address",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}address/delete/1",
+							"host": [
+								"{{base_url}}{{user_path}}address"
+							],
+							"path": [
+								"delete",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Bank",
+			"item": [
+				{
+					"name": "Bank List",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "ar",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}{{user_path}}bank/list",
+							"host": [
+								"{{base_url}}{{user_path}}bank"
+							],
+							"path": [
+								"list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Bank",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}{{user_path}}bank",
+							"host": [
+								"{{base_url}}{{user_path}}bank"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Bank",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "ar",
+								"type": "text",
+								"disabled": true
+							},
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "bank_id",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "account_number",
+									"value": "1234567",
+									"type": "text"
+								},
+								{
+									"key": "account_holder_name",
+									"value": "test name",
+									"type": "text"
+								},
+								{
+									"key": "iban",
+									"value": "iban",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}bank/update",
+							"host": [
+								"{{base_url}}{{user_path}}bank"
+							],
+							"path": [
+								"update"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Product",
+			"item": [
+				{
+					"name": "Add Product",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "Product 83",
+									"type": "text"
+								},
+								{
+									"key": "price",
+									"value": "99.99",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "A test product  ",
+									"type": "text"
+								},
+								{
+									"key": "deal_expiry_minutes",
+									"value": "123",
+									"type": "text"
+								},
+								{
+									"key": "terms",
+									"value": "No return policy",
+									"type": "text"
+								},
+								{
+									"key": "delivery_method",
+									"value": "shipping",
+									"type": "text"
+								},
+								{
+									"key": "cost_on",
+									"value": "buyer",
+									"type": "text"
+								},
+								{
+									"key": "payment_method",
+									"value": "buyer_to_seller",
+									"type": "text"
+								},
+								{
+									"key": "address",
+									"value": "Ahmedabad India ",
+									"type": "text"
+								},
+								{
+									"key": "postal_code",
+									"value": "380007",
+									"type": "text"
+								},
+								{
+									"key": "state",
+									"value": "  Gujarat      ",
+									"type": "text"
+								},
+								{
+									"key": "city",
+									"value": "  Ahmedabad    ",
+									"type": "text"
+								},
+								{
+									"key": "country",
+									"value": "  India ",
+									"type": "text"
+								},
+								{
+									"key": "latitude",
+									"value": "  23.0225      ",
+									"type": "text"
+								},
+								{
+									"key": "longitude",
+									"value": "  72.5714      ",
+									"type": "text"
+								},
+								{
+									"key": "bank_id",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "account_number",
+									"value": "  1234567890   ",
+									"type": "text"
+								},
+								{
+									"key": "account_holder_name",
+									"value": "  John Doe",
+									"type": "text"
+								},
+								{
+									"key": "iban",
+									"value": "  IN98765432109876543210 ",
+									"type": "text"
+								},
+								{
+									"key": "images[]",
+									"value": "http://13.200.164.126/build/assets/signin-banner-1-DBV3P3Ld.png",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}product/create",
+							"host": [
+								"{{base_url}}{{user_path}}product"
+							],
+							"path": [
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Product",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr",
+								"type": "text",
+								"disabled": true
+							},
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "  Test Product",
+									"type": "text"
+								},
+								{
+									"key": "price",
+									"value": "88",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "  A test product  ",
+									"type": "text"
+								},
+								{
+									"key": "terms",
+									"value": "  No return policy",
+									"type": "text"
+								},
+								{
+									"key": "delivery_method",
+									"value": "  shipping     ",
+									"type": "text"
+								},
+								{
+									"key": "payment_method",
+									"value": "c2c_to_seller",
+									"type": "text"
+								},
+								{
+									"key": "address",
+									"value": "  Ahmedabad India ",
+									"type": "text"
+								},
+								{
+									"key": "postal_code",
+									"value": "  380007",
+									"type": "text"
+								},
+								{
+									"key": "state",
+									"value": "  Gujarat      ",
+									"type": "text"
+								},
+								{
+									"key": "city",
+									"value": "  Ahmedabad    ",
+									"type": "text"
+								},
+								{
+									"key": "country",
+									"value": "  India ",
+									"type": "text"
+								},
+								{
+									"key": "latitude",
+									"value": "  23.0225      ",
+									"type": "text"
+								},
+								{
+									"key": "longitude",
+									"value": "  72.5714      ",
+									"type": "text"
+								},
+								{
+									"key": "bank_id",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "account_number",
+									"value": "  1234567890   ",
+									"type": "text"
+								},
+								{
+									"key": "account_holder_name",
+									"value": "Test jiogb",
+									"type": "text"
+								},
+								{
+									"key": "iban",
+									"value": "  IN98765432109876543210",
+									"type": "text"
+								},
+								{
+									"key": "images[]",
+									"value": "http://13.200.164.126/build/assets/user-Da1xfUUK.jpg",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}product/update/18",
+							"host": [
+								"{{base_url}}{{user_path}}product"
+							],
+							"path": [
+								"update",
+								"18"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Product Detail",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}product/show/267",
+							"host": [
+								"{{base_url}}{{user_path}}product"
+							],
+							"path": [
+								"show",
+								"267"
+							],
+							"query": [
+								{
+									"key": "deal_id",
+									"value": "31",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Payment Request",
+			"item": [
+				{
+					"name": "List",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}payment-request",
+							"host": [
+								"{{base_url}}{{user_path}}payment-request"
+							],
+							"query": [
+								{
+									"key": "deal_id",
+									"value": "2",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "order_id",
+									"value": "84",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}payment-request/create",
+							"host": [
+								"{{base_url}}{{user_path}}payment-request"
+							],
+							"path": [
+								"create"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Deal",
+			"item": [
+				{
+					"name": "Share code",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "product_id",
+									"value": "263",
+									"type": "text"
+								},
+								{
+									"key": "phone",
+									"value": "95109851901",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}deal/create",
+							"host": [
+								"{{base_url}}{{user_path}}deal"
+							],
+							"path": [
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Verify Deal",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr",
+								"type": "text",
+								"disabled": true
+							},
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "security_code",
+									"value": "250704169741",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}deal/verify",
+							"host": [
+								"{{base_url}}{{user_path}}deal"
+							],
+							"path": [
+								"verify"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reject Deal",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "ar",
+								"type": "text",
+								"disabled": true
+							},
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}deal/reject/7",
+							"host": [
+								"{{base_url}}{{user_path}}deal"
+							],
+							"path": [
+								"reject",
+								"7"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Accept Deal",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "ar",
+								"type": "text",
+								"disabled": true
+							},
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}deal/accept/40",
+							"host": [
+								"{{base_url}}{{user_path}}deal"
+							],
+							"path": [
+								"accept",
+								"40"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Deal",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "ar",
+								"type": "text",
+								"disabled": true
+							},
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}deal/cancel/7",
+							"host": [
+								"{{base_url}}{{user_path}}deal"
+							],
+							"path": [
+								"cancel",
+								"7"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Auto Cancel",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "ar",
+								"type": "text",
+								"disabled": true
+							},
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}deal/auto-cancel/61",
+							"host": [
+								"{{base_url}}{{user_path}}deal"
+							],
+							"path": [
+								"auto-cancel",
+								"61"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "My Deal - Buyer",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "ar",
+								"type": "text",
+								"disabled": true
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}{{user_path}}deal/buyer",
+							"host": [
+								"{{base_url}}{{user_path}}deal"
+							],
+							"path": [
+								"buyer"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "My Deal - Seller",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "ar",
+								"type": "text",
+								"disabled": true
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}{{user_path}}deal/seller",
+							"host": [
+								"{{base_url}}{{user_path}}deal"
+							],
+							"path": [
+								"seller"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Order",
+			"item": [
+				{
+					"name": "Create Order",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "deal_id",
+									"value": "249",
+									"type": "text"
+								},
+								{
+									"key": "address_id",
+									"value": "8",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}order/create",
+							"host": [
+								"{{base_url}}{{user_path}}order"
+							],
+							"path": [
+								"create"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Nafath",
+			"item": [
+				{
+					"name": "Initiate",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "national_id",
+									"value": "1111111111",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}nafath/initiate",
+							"host": [
+								"{{base_url}}{{user_path}}nafath"
+							],
+							"path": [
+								"initiate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Sign",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "request_id",
+									"value": "6d94d9cd-128b-4e0f-a07e-1b2fa05d2429",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}nafath/sign",
+							"host": [
+								"{{base_url}}{{user_path}}nafath"
+							],
+							"path": [
+								"sign"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Id Verify",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "fr",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base_url}}{{user_path}}nafath/payment",
+							"host": [
+								"{{base_url}}{{user_path}}nafath"
+							],
+							"path": [
+								"payment"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "CMS",
+			"item": [
+				{
+					"name": "About Us",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "ar",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}{{user_path}}cms/about_us",
+							"host": [
+								"{{base_url}}{{user_path}}cms"
+							],
+							"path": [
+								"about_us"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Terms and conditions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "ar",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}{{user_path}}cms/terms_and_conditions",
+							"host": [
+								"{{base_url}}{{user_path}}cms"
+							],
+							"path": [
+								"terms_and_conditions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Privacy Policy",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "ar",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}{{user_path}}cms/privacy_policy",
+							"host": [
+								"{{base_url}}{{user_path}}cms"
+							],
+							"path": [
+								"privacy_policy"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Support fee",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept-Language",
+								"value": "ar",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}{{user_path}}support-fee",
+							"host": [
+								"{{base_url}}{{user_path}}support-fee"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{TOKEN}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"pm.request.headers.add({\r",
+					"    key: \"Accept\",\r",
+					"    value: \"application/json\"\r",
+					"});\r",
+					"\r",
+					"pm.request.headers.add({\r",
+					"    key: \"KEY\",\r",
+					"    value: \"C2C@123*\"\r",
+					"});"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "https://dev.c2c.sa/",
+			"disabled": true
+		},
+		{
+			"key": "base_url",
+			"value": "http://127.0.0.1:8000/"
+		},
+		{
+			"key": "user_path",
+			"value": "api/"
+		},
+		{
+			"key": "KEY",
+			"value": "C2C@123*"
+		},
+		{
+			"key": "TOKEN",
+			"value": ""
+		},
+		{
+			"key": "OTP",
+			"value": "1234"
+		}
+	]
+}

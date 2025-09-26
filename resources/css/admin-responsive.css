@@ -1,0 +1,7 @@
+@media screen and (max-width:767px) {
+    .login-slider .slick-dots {
+        bottom: 15px;
+    }.login-slider.slick-dotted.slick-slider {
+        height: 350px;
+    }
+}

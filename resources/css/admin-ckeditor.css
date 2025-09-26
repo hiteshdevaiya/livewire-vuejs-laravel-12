@@ -1,0 +1,83 @@
+.outer-tabs .ck.ck-editor__editable_inline {
+    min-height: 300px;
+    overflow: auto !important;
+    border: 1px solid #E7E7E7;
+    padding: 1rem;
+}
+
+.outer-tabs .ck.ck-editor__main {
+    height: 100%;
+}
+
+.outer-tabs .ck.ck-content {
+    height: 100%;
+}
+
+.outer-tabs .ck.ck-editor__editable_inline {
+    min-height: 300px;
+    overflow: auto !important;
+    border: 1px solid #E7E7E7;
+    padding: 1rem;
+}
+
+.outer-tabs .ck.ck-editor__main,
+.outer-tabs .ck.ck-content {
+    height: 100%;
+}
+
+.outer-tabs .ck.ck-content ul {
+    list-style-type: disc;
+    list-style-position: outside;
+    padding-left: 2rem;
+    margin: 0 0 1rem;
+}
+
+.outer-tabs .ck.ck-content ol {
+    counter-reset: item;
+    list-style: none;
+    padding-left: 2rem;
+    margin: 0 0 1rem;
+}
+
+.outer-tabs .ck.ck-content ol>li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.outer-tabs .ck.ck-content ol>li::before {
+    content: counter(item) ".";
+    counter-increment: item;
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+    color: inherit;
+}
+
+.outer-tabs .ck.ck-content h2 {
+    font-size: 2em;
+    font-weight: bold;
+}
+
+.outer-tabs .ck.ck-content h3 {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.outer-tabs .ck.ck-content h4 {
+    font-size: 1.17em;
+    font-weight: bold;
+}
+
+.outer-tabs .ck.ck-content p {
+    margin: 0 0 0.8em;
+}
+
+.outer-tabs .ck.ck-content ul,
+.outer-tabs .ck.ck-content ol {
+    padding-left: 1.5em;
+}
+
+.outer-tabs .ck.ck-content li {
+    margin-bottom: 0.4rem;
+}
