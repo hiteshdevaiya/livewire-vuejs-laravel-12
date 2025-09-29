@@ -4,6 +4,7 @@ namespace App\Livewire\Admin\User;
 
 use App\Livewire\Admin\Layout\BaseComponent;
 use App\Models\User;
+use App\Repositories\UserRepository;
 use App\Traits\WithPerPage;
 use Livewire\Attributes\Title;
 use Livewire\WithPagination;
@@ -12,6 +13,13 @@ use Livewire\WithPagination;
 class Index extends BaseComponent
 {
     use WithPagination, WithPerPage;
+
+    protected UserRepository $userRepository;
+
+    public function boot(UserRepository $userRepository)
+    {
+        $this->userRepository = $userRepository;
+    }
 
     protected function searchableFields(): array
     {
@@ -35,7 +43,7 @@ class Index extends BaseComponent
 
     public function deleteItem($id)
     {
-        $user = User::findOrFail($id);
+        $user = $this->userRepository->getOneById($id);
         $user->deleteNotification();
         $user->delete();
 
@@ -47,7 +55,7 @@ class Index extends BaseComponent
 
     public function toggleStatus($id)
     {
-        $user = User::find($id);
+        $user = $this->userRepository->getOneById($id);
         $newStatus = !$user->status->value;
         $user->update(['status' => $newStatus]);
 
@@ -58,7 +66,7 @@ class Index extends BaseComponent
 
     public function render()
     {
-        $users = User::query();
+        $users = $this->userRepository->getQuery();
         $users = $this->applySearch($users);
         $users = $this->applySorting($users);
         $users = $users->paginate($this->perPage);

@@ -4,6 +4,7 @@ namespace App\Livewire\Admin\Banner;
 
 use App\Livewire\Admin\Layout\BaseComponent;
 use App\Models\Banner;
+use App\Repositories\BannerRepository;
 use App\Rules\MaxImageSize;
 use App\Rules\ValidImageExtension;
 use Illuminate\Validation\ValidationException;

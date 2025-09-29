@@ -4,6 +4,7 @@ namespace App\Livewire\Admin\Banner;
 
 use App\Livewire\Admin\Layout\BaseComponent;
 use App\Models\Banner;
+use App\Repositories\BannerRepository;
 use App\Rules\MaxImageSize;
 use App\Rules\ValidImageExtension;
 use Illuminate\Validation\ValidationException;
@@ -22,6 +23,13 @@ class Create extends BaseComponent
     public $image;
     public $image_preview;
     public $image_id;
+
+    protected BannerRepository $bannerRepository;
+
+    public function boot(BannerRepository $bannerRepository)
+    {
+        $this->bannerRepository = $bannerRepository;
+    }
 
     protected function rules()
     {
@@ -111,7 +119,7 @@ class Create extends BaseComponent
             throw ValidationException::withMessages($errors);
         }
 
-        $banner = Banner::create([
+        $banner = $this->bannerRepository->create([
             'name' => $this->banner_name,
             'url' => $this->banner_url,
             'type' => $this->banner_type

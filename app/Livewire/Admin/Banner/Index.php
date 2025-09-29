@@ -2,16 +2,24 @@
 
 namespace App\Livewire\Admin\Banner;
 
-use App\Livewire\Admin\Layout\BaseComponent;
 use App\Models\Banner;
 use App\Traits\WithPerPage;
-use Livewire\Attributes\Title;
 use Livewire\WithPagination;
+use Livewire\Attributes\Title;
+use App\Repositories\BannerRepository;
+use App\Livewire\Admin\Layout\BaseComponent;
 
 #[Title('Banner Management')]
 class Index extends BaseComponent
 {
     use WithPagination, WithPerPage;
+
+    protected BannerRepository $bannerRepository;
+
+    public function boot(BannerRepository $bannerRepository)
+    {
+        $this->bannerRepository = $bannerRepository;
+    }
 
     protected function searchableFields(): array
     {
@@ -33,19 +41,20 @@ class Index extends BaseComponent
 
     public function deleteItem($id)
     {
-        Banner::findOrFail($id)->delete();
+        $banner = $this->bannerRepository->getOneById($id);
+        $banner->delete();
         $this->dispatch('notify', 'Banner deleted successfully');
     }
 
     public function toggleStatus($id)
     {
-        $banner = Banner::find($id);
+        $banner = $this->bannerRepository->getOneById($id);
         $banner->update(['status' => !$banner->status->value]);
     }
 
     public function render()
     {
-        $banners = Banner::query();
+        $banners = $this->bannerRepository->getQuery();
         $banners = $this->applySearch($banners);
         $banners = $this->applySorting($banners);
         $banners = $banners->paginate($this->perPage);

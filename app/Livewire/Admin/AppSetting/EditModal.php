@@ -2,8 +2,8 @@
 
 namespace App\Livewire\Admin\AppSetting;
 
+use App\Repositories\AppSettingRepository;
 use Livewire\Component;
-use App\Models\AppSetting;
 
 class EditModal extends Component
 {
@@ -13,6 +13,13 @@ class EditModal extends Component
     public $app_version;
     public $force_updates;
     public $maintenance_mode;
+
+    protected AppSettingRepository $appSettingRepository;
+
+    public function boot(AppSettingRepository $appSettingRepository)
+    {
+        $this->appSettingRepository = $appSettingRepository;
+    }
 
     protected $rules = [
         'app_label' => 'required|string|max:25',
@@ -24,7 +31,7 @@ class EditModal extends Component
     public function openModal($id)
     {
         $this->appSettingId = $id;
-        $appSetting = AppSetting::findOrFail($this->appSettingId);
+        $appSetting = $this->appSettingRepository->getOneById($this->appSettingId);
         $this->app_label = $appSetting->app_label;
         $this->app_version = $appSetting->app_version;
         $this->force_updates = (bool) $appSetting->force_updates;
@@ -38,7 +45,7 @@ class EditModal extends Component
     {
         $this->validate();
 
-        $appSetting = AppSetting::findOrFail($this->appSettingId);
+        $appSetting = $this->appSettingRepository->getOneById($this->appSettingId);
         $appSetting->app_label = $this->app_label;
         $appSetting->app_version = $this->app_version;
         $appSetting->force_updates = $this->force_updates == "true" ? 1 : 0;

@@ -4,6 +4,7 @@ namespace App\Livewire\Admin\User;
 
 use App\Livewire\Admin\Layout\BaseComponent;
 use App\Models\User;
+use App\Repositories\UserRepository;
 use App\Rules\MaxImageSize;
 use App\Rules\NormalizeSpaces;
 use App\Rules\ValidImageExtension;
@@ -21,6 +22,13 @@ class Create extends BaseComponent
     public $mobile;
     public $profile_picture;
     public $profile_preview;
+
+    protected UserRepository $userRepository;
+
+    public function boot(UserRepository $userRepository)
+    {
+        $this->userRepository = $userRepository;
+    }
 
     protected function rules()
     {
@@ -81,7 +89,10 @@ class Create extends BaseComponent
     {
         $this->validate();
 
-        $user = new User();
+        $user = $this->userRepository->create([
+            'name' => $this->name,
+            'phone' => $this->mobile
+        ]);
 
         if ($this->profile_picture instanceof TemporaryUploadedFile) {
             $user->clearMediaCollection('user/profile-picture')
@@ -89,10 +100,6 @@ class Create extends BaseComponent
                 ->usingFileName($this->profile_picture->getClientOriginalName())
                 ->toMediaCollection('user/profile-picture');
         }
-
-        $user->name = $this->name;
-        $user->phone = $this->mobile;
-        $user->save();
 
         session()->flash('success', 'User created successfully.');
         $this->redirectRoute('admin.user.index', navigate: true);

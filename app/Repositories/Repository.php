@@ -57,11 +57,6 @@ abstract class Repository implements RepositoryInterface
         return $query;
     }
 
-    public function getOneById($id): ?Model
-    {
-        return $this->model->findOrFail($id);
-    }
-
     /** @return Collection|array<Model> */
     public function getByIds(array $ids): Collection
     {
@@ -79,7 +74,7 @@ abstract class Repository implements RepositoryInterface
         return $this->model->firstWhere(...$params);
     }
 
-    public function getOneByIdWith(array $relations = [], array $whereHas = [], array $wheres = [], $id): Model
+    public function getOneById($id, array $relations = [], array $whereHas = [], array $wheres = []): Model
     {
         $query = $this->model->with($relations);
 
@@ -92,5 +87,10 @@ abstract class Repository implements RepositoryInterface
         }
 
         return $query->findOrFail($id);
+    }
+
+    public function create(array $data): Model
+    {
+        return $this->model->create($data);
     }
 }
